@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DevPod IDE Workspace Refined</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2F81F7",
+                        "background": "#0D1117",
+                        "panel": "#161B22",
+                        "border-color": "#30363D",
+                        "editor-bg": "#0D1117"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-background text-slate-300; }
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #30363D; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #2F81F7; }
+        .code-line:hover { background-color: rgba(47, 129, 247, 0.05); }
+        .nav-link { @apply flex items-center gap-2 px-3 py-1.5 text-sm font-medium transition-colors hover:text-white cursor-pointer; }
+        .nav-link.active { @apply text-white border-b-2 border-primary; }
+    </style>
+</head>
+<body class="font-display antialiased h-screen flex flex-col overflow-hidden">
+<header class="h-12 flex items-center justify-between border-b border-border-color bg-panel px-4 shrink-0">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px] fill-1">terminal</span>
+</div>
+<span class="text-white font-bold tracking-tight">DevPod</span>
+</div>
+<nav class="flex items-center gap-1">
+<div class="nav-link">Dashboard</div>
+<div class="nav-link active">Workspace</div>
+<div class="nav-link">History</div>
+<div class="nav-link">Settings</div>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-xs text-slate-400 bg-background border border-border-color rounded-full px-3 py-1">
+<span class="size-2 rounded-full bg-green-500"></span>
+<span>Cloud Instance Active</span>
+</div>
+<div class="size-8 rounded-full border border-border-color overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWVnnN15f-mCKSCu2IAGULqokPKhuN9-D683qJh28wkaRrPEfuLjHsnyHE6anJpAiGcaA5QFdmLPfSMf0BCbrSkrBpjTJVnopQXk5y5NiLvaTICcZkX6XtPZ3vwkaY0Wgj0TAOSZmQhqThQ7dVyCBkwfFuNuUWk1y9hGDkr3YL1Glk5ljZUNVXiaZ53Ou3-sA5BnaEnx1bC9whXiSlnHeZIQZ94vEHhIpC_rOQ-OzwtwayzXVArggGF045w21DOIVKvvsksGZYUt0"/>
+</div>
+</div>
+</header>
+<div class="h-8 flex items-center px-4 bg-background border-b border-border-color shrink-0">
+<a class="flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-primary transition-colors font-display" href="#">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+            Back to Dashboard
+        </a>
+</div>
+<main class="flex-1 flex overflow-hidden">
+<aside class="w-64 border-r border-border-color flex flex-col bg-panel shrink-0">
+<div class="p-4 space-y-6 overflow-y-auto custom-scrollbar flex-1">
+<div>
+<h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Project Assets</h3>
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 px-2 py-1.5 rounded hover:bg-white/5 text-slate-300 text-xs transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-slate-500 group-hover:text-primary">upload_file</span>
+<span>Upload File</span>
+</button>
+<button class="w-full flex items-center gap-3 px-2 py-1.5 rounded hover:bg-white/5 text-slate-300 text-xs transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-slate-500 group-hover:text-primary">folder_zip</span>
+<span>Import Project</span>
+</button>
+<button class="w-full flex items-center gap-3 px-2 py-1.5 rounded hover:bg-white/5 text-slate-300 text-xs transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-slate-500 group-hover:text-primary">link</span>
+<span>Remote Repo</span>
+</button>
+</div>
+</div>
+<div class="pt-6 border-t border-border-color">
+<h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Environment</h3>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-[10px] text-slate-400 font-medium">Language Selector</label>
+<div class="relative">
+<select class="w-full appearance-none bg-background border border-border-color rounded px-3 py-2 text-xs text-slate-200 focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option>TypeScript</option>
+<option>Python</option>
+<option>Go</option>
+<option>Rust</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[16px] text-slate-500 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] text-slate-400 font-medium">Framework Selector</label>
+<div class="relative">
+<select class="w-full appearance-none bg-background border border-border-color rounded px-3 py-2 text-xs text-slate-200 focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option>React (Next.js)</option>
+<option>Node.js</option>
+<option>FastAPI</option>
+<option>Tailwind CSS</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[16px] text-slate-500 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-border-color">
+<div class="flex items-center gap-2 text-[10px] text-slate-500 mb-2">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+<span>Console connected</span>
+</div>
+<div class="h-2 w-full bg-border-color rounded-full overflow-hidden pt-6 border-t border-border-color">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</aside>
+<section class="flex-1 flex flex-col min-w-0 bg-editor-bg">
+<div class="flex items-center bg-panel border-b border-border-color shrink-0 h-9">
+<div class="flex items-center px-4 h-full bg-editor-bg border-r border-border-color border-t-2 border-t-primary text-slate-200 text-[11px] font-mono gap-2">
+<span class="material-symbols-outlined text-[14px] text-primary">description</span>
+                    main.ts
+                    <span class="material-symbols-outlined text-[12px] text-slate-500 hover:text-white cursor-pointer ml-1">close</span>
+</div>
+<div class="flex items-center px-4 h-full text-slate-500 text-[11px] font-mono gap-2 border-r border-border-color hover:bg-white/5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-yellow-500">description</span>
+                    types.d.ts
+                </div>
+<div class="flex-1 flex justify-end items-center pr-2"><button class="flex items-center gap-1.5 px-2 py-1 rounded hover:bg-white/5 text-slate-500 hover:text-slate-300 text-[10px] font-medium transition-colors"><span class="material-symbols-outlined text-[14px]">delete_sweep</span>Clear Editor</button></div></div>
+<div class="flex-1 overflow-auto font-mono text-[13px] leading-[1.6] custom-scrollbar flex">
+<div class="w-12 bg-editor-bg text-slate-600 text-right pr-4 py-4 select-none flex flex-col border-r border-border-color/50">
+<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+</div>
+<div class="flex-1 py-4 px-6 text-[#d4d4d4] whitespace-pre min-w-max">
+<div class="code-line"><span class="text-[#cc7832]">import</span> { <span class="text-[#a9b7c6]">DevPod</span>, <span class="text-[#a9b7c6]">WorkspaceConfig</span> } <span class="text-[#cc7832]">from</span> <span class="text-[#6a8759]">"@devpod/core"</span>;</div>
+<div class="code-line"></div>
+<div class="code-line"><span class="text-[#cc7832]">const</span> <span class="text-[#a9b7c6]">config</span>: <span class="text-[#a9b7c6]">WorkspaceConfig</span> = {</div>
+<div class="code-line"> <span class="text-[#a9b7c6]">model</span>: <span class="text-[#6a8759]">"gemini-1.5-pro"</span>,</div>
+<div class="code-line"> <span class="text-[#a9b7c6]">temperature</span>: <span class="text-[#6897bb]">0.8</span>,</div>
+<div class="code-line"> <span class="text-[#a9b7c6]">features</span>: [<span class="text-[#6a8759]">"real-time-fix"</span>, <span class="text-[#6a8759]">"auto-refactor"</span>]</div>
+<div class="code-line">};</div>
+<div class="code-line"></div>
+<div class="code-line"><span class="text-[#cc7832]">async function</span> <span class="text-[#ffc66d]">bootstrapWorkspace</span>() {</div>
+<div class="code-line"> <span class="text-[#cc7832]">const</span> <span class="text-[#a9b7c6]">pod</span> = <span class="text-[#cc7832]">new</span> <span class="text-[#a9b7c6]">DevPod</span>(<span class="text-[#a9b7c6]">config</span>);</div>
+<div class="code-line"> </div>
+<div class="code-line"> <span class="text-[#808080]"></span></div>
+<div class="code-line"> <span class="text-[#cc7832]">await</span> <span class="text-[#a9b7c6]">pod</span>.<span class="text-[#ffc66d]">connect</span>();</div>
+<div class="code-line"> </div>
+<div class="code-line"> <span class="text-[#a9b7c6]">console</span>.<span class="text-[#ffc66d]">log</span>(<span class="text-[#6a8759]">"DevPod Workspace is active and ready."</span>);</div>
+<div class="code-line">}</div>
+<div class="code-line"></div>
+<div class="code-line"><span class="text-[#ffc66d]">bootstrapWorkspace</span>();<span class="inline-block w-[2px] h-[16px] bg-primary ml-1 align-middle animate-pulse"></span></div>
+</div>
+</div>
+<div class="h-12 px-4 border-t border-border-color bg-panel flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4 text-[11px] font-mono text-slate-500">
+<span class="px-2 py-0.5 bg-background rounded border border-border-color">UTF-8</span>
+<span>TypeScript</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-background border border-border-color hover:border-primary text-slate-300 text-[11px] font-medium transition-all group">
+<span class="material-symbols-outlined text-[16px] group-hover:text-primary">content_copy</span>
+<span>Copy Code</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-background border border-border-color hover:border-primary text-slate-300 text-[11px] font-medium transition-all group">
+<span class="material-symbols-outlined text-[16px] group-hover:text-primary">download</span>
+<span>Download</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-white text-[11px] font-medium hover:bg-blue-600 transition-all">
+<span class="material-symbols-outlined text-[16px]">ios_share</span>
+<span>Export</span>
+</button>
+</div>
+</div>
+</section>
+<aside class="w-80 border-l border-border-color flex flex-col bg-panel shrink-0">
+<div class="p-4 flex-1 flex flex-col overflow-hidden">
+<h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary fill-1">auto_awesome</span>
+                    AI Developer Tasks
+                </h3>
+<div class="grid grid-cols-1 gap-2 mb-6">
+<button class="flex items-center gap-3 px-3 py-2.5 rounded border border-border-color bg-background hover:bg-primary/5 hover:border-primary/50 transition-all text-left group">
+<span class="material-symbols-outlined text-blue-400 text-[20px] fill-1">auto_awesome</span>
+<div>
+<p class="text-[12px] font-semibold text-slate-200">Refactor</p>
+<p class="text-[10px] text-slate-500">Simplify code structures</p>
+</div>
+</button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded border border-border-color bg-background hover:bg-primary/5 hover:border-primary/50 transition-all text-left group">
+<span class="material-symbols-outlined text-green-400 text-[20px] fill-1">bolt</span>
+<div>
+<p class="text-[12px] font-semibold text-slate-200">Optimize</p>
+<p class="text-[10px] text-slate-500">Performance enhancement</p>
+</div>
+</button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded border border-border-color bg-background hover:bg-primary/5 hover:border-primary/50 transition-all text-left group">
+<span class="material-symbols-outlined text-red-400 text-[20px] fill-1">bug_report</span>
+<div>
+<p class="text-[12px] font-semibold text-slate-200">Debug</p>
+<p class="text-[10px] text-slate-500">Fix logical errors</p>
+</div>
+</button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded border border-border-color bg-background hover:bg-primary/5 hover:border-primary/50 transition-all text-left group">
+<span class="material-symbols-outlined text-yellow-400 text-[20px] fill-1">article</span>
+<div>
+<p class="text-[12px] font-semibold text-slate-200">Document</p>
+<p class="text-[10px] text-slate-500">Generate documentation</p>
+</div>
+</button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded border border-border-color bg-background hover:bg-primary/5 hover:border-primary/50 transition-all text-left group">
+<span class="material-symbols-outlined text-purple-400 text-[20px] fill-1">biotech</span>
+<div>
+<p class="text-[12px] font-semibold text-slate-200">Test Cases</p>
+<p class="text-[10px] text-slate-500">Unit test generation</p>
+</div>
+</button>
+</div>
+<div class="flex-1 flex flex-col overflow-hidden">
+<h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Activity Log</h3>
+<div class="flex-1 overflow-y-auto custom-scrollbar space-y-3">
+<div class="p-2.5 rounded bg-background border border-border-color">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-[10px] font-bold text-primary">REFACTOR</span>
+<span class="text-[9px] text-slate-600">12:42 PM</span>
+</div>
+<p class="text-[11px] text-slate-400 leading-relaxed">Refactored <span class="text-blue-400">bootstrapWorkspace</span> to handle connection timeouts.</p>
+</div>
+<div class="p-2.5 rounded bg-background border border-border-color">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-[10px] font-bold text-green-500">SYSTEM</span>
+<span class="text-[9px] text-slate-600">12:40 PM</span>
+</div>
+<p class="text-[11px] text-slate-400 leading-relaxed">Environment synced with remote repository branch <span class="text-slate-200">main</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-border-color bg-panel">
+<div class="relative">
+<input class="w-full bg-background border border-border-color rounded py-2 px-3 pr-10 text-xs text-slate-200 focus:ring-1 focus:ring-primary outline-none placeholder:text-slate-600" placeholder="Ask AI or type a command..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-primary hover:text-blue-400 transition-colors">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</aside>
+</main>
+<footer class="h-7 border-t border-border-color bg-background px-4 flex items-center justify-between text-[11px] font-medium text-slate-500 shrink-0">
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[14px] fill-1">smart_toy</span>
+<span class="font-semibold">Model: Gemini 1.5 Pro</span>
+</div>
+<div class="h-3 w-px bg-border-color"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">cloud</span>
+<span>Mode: Cloud</span>
+</div>
+<div class="h-3 w-px bg-border-color"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">generating_tokens</span>
+<span>Tokens: 842</span>
+</div>
+<div class="h-3 w-px bg-border-color"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>Response Time: 1.2s</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<span>System Ready</span>
+</div>
+<div class="flex items-center gap-1 hover:text-slate-300 cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">notifications</span>
+</div>
+</div>
+</footer>
+</body></html>

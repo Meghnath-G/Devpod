@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DevPod History Refined</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2F81F7",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0D1117",
+                        "gh-gray": "#161B22",
+                        "gh-border": "#30363D",
+                        "gh-header": "#1C2128",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-[#0D1117] text-slate-300;
+            }
+        }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="font-display antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-gh-border px-6 md:px-10 py-3 bg-gh-gray">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">developer_mode_tv</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">DevPod</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 h-9 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-gh-border bg-gh-gray">
+<div class="text-slate-500 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-100 focus:outline-0 focus:ring-0 border-none bg-transparent placeholder:text-slate-500 px-3 text-sm font-normal" placeholder="Search history..."/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary text-sm font-medium" href="#">Dashboard</a>
+<a class="text-primary text-sm font-medium border-b-2 border-primary pb-1" href="#">History</a>
+<a class="text-slate-400 hover:text-primary text-sm font-medium" href="#">Settings</a>
+<a class="text-slate-400 hover:text-primary text-sm font-medium" href="#">API</a>
+</nav>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center gap-2 rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold transition-opacity hover:opacity-90">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="truncate">New Request</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 border border-gh-border" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAiJoksCOsKuhfvVIbpsqvbMW2P-2H4CurTv78yEBLjXqwVkgb6BhMGfwXHxt-Oa6G_nBjB2KKNNyV9JoW-ypluNQ6t9MfNtjuLvG3-UFWwqd1sT1MQQLpVpTNAAn_yvUNS_VjTxr8oAGlonIoiDc1LwpA6me5QqMpmaAffhEbCImaPZgJe6bZ4YpMVJZqIA_C4ZpIZj2Nmd2-FOWbHPkLZ0075eCf3jgoShG3D1xiP6ODnRxHtI_4cd_q8r_pKqcndUxkqCkksmfg");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-8 px-4 md:px-10">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<div class="mb-4">
+<a class="inline-flex items-center text-slate-500 hover:text-primary transition-colors text-sm font-medium font-display" href="#">
+<span class="mr-1">←</span> Back to Dashboard
+                        </a>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-white text-3xl font-bold tracking-tight">Request History</h1>
+<p class="text-slate-400 text-base font-normal">Review and analyze your previous AI coding assistant interactions.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gh-border bg-gh-gray text-slate-300 hover:bg-slate-800 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                                Export
+                            </button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 mb-6 p-4 rounded-xl border border-gh-border bg-gh-gray">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Task Type</label>
+<select class="form-select bg-[#0D1117] border-gh-border rounded-lg text-sm text-slate-300 focus:ring-primary focus:border-primary min-w-[200px]">
+<option>All Task Types</option>
+<option>Code Generation</option>
+<option>Bug Fix</option>
+<option>Code Explanation</option>
+<option>Unit Test Generation</option>
+<option>Documentation Generation</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Language</label>
+<select class="form-select bg-[#0D1117] border-gh-border rounded-lg text-sm text-slate-300 focus:ring-primary focus:border-primary min-w-[140px]">
+<option>All Languages</option>
+<option>TypeScript</option>
+<option>Python</option>
+<option>Go</option>
+<option>Rust</option>
+<option>Java</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Time Range</label>
+<select class="form-select bg-[#0D1117] border-gh-border rounded-lg text-sm text-slate-300 focus:ring-primary focus:border-primary min-w-[160px]">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>Last 24 Hours</option>
+<option>Custom Range</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 ml-auto self-end">
+<button class="h-9 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-colors border border-gh-border">
+                                Clear Filters
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="p-4 rounded-xl border border-gh-border bg-gh-gray flex flex-col gap-1">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Requests</span>
+<span class="text-2xl font-bold text-white">128</span>
+</div>
+<div class="p-4 rounded-xl border border-gh-border bg-gh-gray flex flex-col gap-1">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Success Rate</span>
+<span class="text-2xl font-bold text-emerald-500">98.4%</span>
+</div>
+<div class="p-4 rounded-xl border border-gh-border bg-gh-gray flex flex-col gap-1">
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Response Time</span>
+<span class="text-2xl font-bold text-white">1.1s</span>
+</div>
+</div><div class="overflow-hidden rounded-xl border border-gh-border bg-gh-gray shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gh-header border-b border-gh-border">
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Date</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Task Type</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Language</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Model</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 text-center">Tokens</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Response Time</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
+<th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gh-border">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 font-medium">Oct 24, 14:20</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-tighter">Code Generation</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-300">TypeScript</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">GPT-4o</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 text-center">1,240</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">1.2s</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-emerald-500">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Success</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right"><div class="flex items-center justify-end gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center p-1" title="Copy Result">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+<a class="text-primary hover:text-white hover:underline text-sm font-semibold transition-colors" href="#">Open Result</a>
+</div></td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 font-medium">Oct 24, 12:05</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-tighter">Unit Test Generation</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-300">Python</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">Claude 3.5</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 text-center">842</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">0.8s</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-emerald-500">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Success</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right"><div class="flex items-center justify-end gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center p-1" title="Copy Result">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+<a class="text-primary hover:text-white hover:underline text-sm font-semibold transition-colors" href="#">Open Result</a>
+</div></td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 font-medium">Oct 23, 18:45</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-tighter">Bug Fix</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-300">Go</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">GPT-4o</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 text-center">2,105</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">2.1s</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-rose-500">
+<span class="size-2 rounded-full bg-rose-500"></span>
+<span class="text-sm font-medium">Failed</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-400 hover:text-primary transition-colors text-sm font-semibold flex items-center gap-1 justify-end ml-auto">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                                                Retry
+                                            </button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 font-medium">Oct 23, 11:30</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-tighter">Code Explanation</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-300">Rust</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">Llama 3</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 text-center">1,540</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">1.5s</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-emerald-500">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Success</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right"><div class="flex items-center justify-end gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center p-1" title="Copy Result">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+<a class="text-primary hover:text-white hover:underline text-sm font-semibold transition-colors" href="#">Open Result</a>
+</div></td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 font-medium">Oct 22, 09:12</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-tighter">Documentation Generation</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-300">Markdown</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">Claude 3.5</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400 text-center">450</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">0.5s</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-emerald-500">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Success</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right"><div class="flex items-center justify-end gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center p-1" title="Copy Result">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+<a class="text-primary hover:text-white hover:underline text-sm font-semibold transition-colors" href="#">Open Result</a>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex items-center justify-between mt-8">
+<p class="text-sm text-slate-500">Showing 1 to 5 of 128 results</p>
+<div class="flex items-center gap-1">
+<button class="flex size-9 items-center justify-center rounded-lg border border-gh-border hover:bg-slate-800 text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="text-sm font-bold flex size-9 items-center justify-center text-white rounded-lg bg-primary">1</button>
+<button class="text-sm font-medium flex size-9 items-center justify-center text-slate-400 hover:bg-slate-800 rounded-lg transition-colors">2</button>
+<button class="text-sm font-medium flex size-9 items-center justify-center text-slate-400 hover:bg-slate-800 rounded-lg transition-colors">3</button>
+<span class="text-sm text-slate-500 flex size-9 items-center justify-center">...</span>
+<button class="text-sm font-medium flex size-9 items-center justify-center text-slate-400 hover:bg-slate-800 rounded-lg transition-colors">26</button>
+<button class="flex size-9 items-center justify-center rounded-lg border border-gh-border hover:bg-slate-800 text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-gh-border py-8 mt-auto px-10 bg-gh-gray/30">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 opacity-50">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="text-xs font-medium tracking-tight">DevPod CLI v2.4.1</span>
+</div>
+<div class="flex gap-8">
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="#">Docs</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="#">Security</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="#">Status</a>
+</div>
+<p class="text-[10px] text-slate-600 uppercase tracking-widest font-medium">© 2024 DevPod Inc.</p>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

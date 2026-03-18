@@ -1,0 +1,24 @@
+{
+  "include": [
+    "backend",
+    "api",
+    "config",
+    "scripts",
+    "tests"
+  ],
+  "venvPath": "backend",
+  "venv": "venv",
+  "executionEnvironments": [
+    {
+      "root": "backend",
+      "extraPaths": ["."]
+    },
+    {
+      "root": "api",
+      "extraPaths": [".", "backend"]
+    }
+  ],
+  "reportMissingImports": true,
+  "reportMissingTypeStubs": false,
+  "pythonVersion": "3.10"
+}

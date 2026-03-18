@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DevPod Dashboard Final Refinement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8330f8",
+                        "background-dark": "#0D1117",
+                        "panel-dark": "#161B22",
+                        "border-dark": "#30363D",
+                        "success": "#3FB950",
+                        "warning": "#D29922",
+                        "error": "#F85149",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-background-dark text-slate-300;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        .table-header {
+            @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-border-dark bg-[#161b22]/50;
+        }
+        .table-cell {
+            @apply px-4 py-3 text-sm border-b border-border-dark whitespace-nowrap;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="flex items-center justify-between border-b border-border-dark bg-[#0D1117] px-6 h-14 sticky top-0 z-50">
+<div class="flex items-center gap-6">
+<a class="flex items-center gap-2 text-white hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h1 class="text-sm font-bold tracking-tight uppercase">DevPod</h1>
+</a>
+<nav class="flex items-center gap-1">
+<a class="px-3 py-1.5 rounded-md bg-panel-dark text-white text-xs font-semibold" href="#">Dashboard</a>
+<a class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white text-xs font-medium transition-colors" href="#">Workspace</a>
+<a class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white text-xs font-medium transition-colors" href="#">History</a>
+<a class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white text-xs font-medium transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-panel-dark border border-border-dark px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-slate-500 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-32 placeholder:text-slate-600 p-0" placeholder="Jump to..." type="text"/>
+<span class="text-[10px] bg-border-dark px-1 rounded text-slate-500">/</span>
+</div>
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-7 rounded-full border border-border-dark bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKQQnzqNipwbJV0D4WWh6qlrp4ihrrxf6h3iovhg0wgyeAiHhHLTcTGS0QUN6vIUwMYQXwuRUn7bp_d8Z_f0XTGcr6JpfpjXfR4v1yRd_FsVvwy_iMbtrwjF2itnhJILafhDhH1QsraM5K7BLdbLwOANKBzMqsXwiWnMzyyDYYX2kzHai2ClhbeoU-3yXq1mqFyZgb-j5f41JalVeLJH0smJgYZngl1hpVn1xeAct_Dn0vE77DZpdebbB6_91vnlMNbaztFs20kmk");'></div>
+</div>
+</header>
+<main class="flex-1 p-6 max-w-[1400px] mx-auto w-full">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-xl font-semibold text-white">Console</h2>
+<p class="text-xs text-slate-500"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span> All systems operational • 12 active instances</span></p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-panel-dark border border-border-dark rounded text-xs font-medium hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span> Refresh
+            </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white rounded text-xs font-semibold hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm">add</span> New Request
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+<button class="flex flex-col text-left p-4 rounded border border-border-dark hover:bg-panel-dark transition-colors group border-l-4 border-l-primary">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">code</span>
+<span class="text-sm font-bold text-white uppercase tracking-tight">Write Code</span>
+</div>
+<p class="text-xs text-slate-400 leading-normal">Generate functions, snippets, or boilerplate from requirements.</p>
+</button>
+<button class="flex flex-col text-left p-4 rounded border border-border-dark hover:bg-panel-dark transition-colors group border-l-4 border-l-error">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-error">bug_report</span>
+<span class="text-sm font-bold text-white uppercase tracking-tight">Fix Bugs</span>
+</div>
+<p class="text-xs text-slate-400 leading-normal">Analyze stack traces and suggest fixes for logical errors.</p>
+</button>
+<button class="flex flex-col text-left p-4 rounded border border-border-dark hover:bg-panel-dark transition-colors group border-l-4 border-l-warning">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-warning">auto_fix_high</span>
+<span class="text-sm font-bold text-white uppercase tracking-tight">Refactor Code</span>
+</div>
+<p class="text-xs text-slate-400 leading-normal">Simplify logic and improve maintainability of existing files.</p>
+</button>
+<button class="flex flex-col text-left p-4 rounded border border-border-dark hover:bg-panel-dark transition-colors group border-l-4 border-l-blue-500">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-blue-500">description</span>
+<span class="text-sm font-bold text-white uppercase tracking-tight">Explain Code</span>
+</div>
+<p class="text-xs text-slate-400 leading-normal">Step-by-step walkthrough of complex code implementations.</p>
+</button>
+<button class="flex flex-col text-left p-4 rounded border border-border-dark hover:bg-panel-dark transition-colors group border-l-4 border-l-success">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-success">science</span>
+<span class="text-sm font-bold text-white uppercase tracking-tight">Generate Tests</span>
+</div>
+<p class="text-xs text-slate-400 leading-normal">Automate unit tests and edge-case coverage for modules.</p>
+</button>
+</div><div class="flex items-center gap-8 mb-8 px-4 py-3 bg-panel-dark/50 border border-border-dark rounded">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Total Requests</span>
+<span class="text-sm font-semibold text-white">1,240</span>
+</div>
+<div class="w-px h-8 bg-border-dark"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Tokens Used</span>
+<span class="text-sm font-semibold text-white">842k</span>
+</div>
+<div class="w-px h-8 bg-border-dark"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Active Model</span>
+<span class="text-sm font-semibold text-white">Gemini 1.5 Pro</span>
+</div>
+</div>
+<div class="border border-border-dark rounded bg-panel-dark overflow-hidden">
+<div class="flex items-center justify-between px-4 py-3 border-b border-border-dark bg-[#161b22]/80">
+<h3 class="text-sm font-bold text-white uppercase tracking-wider">Recent Activity</h3>
+<div class="flex gap-4">
+<span class="flex items-center gap-1.5 text-[11px] text-slate-500"><span class="w-2 h-2 rounded-full bg-success"></span> Success</span>
+<span class="flex items-center gap-1.5 text-[11px] text-slate-500"><span class="w-2 h-2 rounded-full bg-warning"></span> Latency</span>
+<span class="flex items-center gap-1.5 text-[11px] text-slate-500"><span class="w-2 h-2 rounded-full bg-error"></span> Error</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr>
+<th class="table-header w-32">Date</th>
+<th class="table-header">Task</th>
+<th class="table-header w-24">Language</th>
+<th class="table-header w-40">Model</th>
+<th class="table-header w-24 text-right">Tokens</th>
+<th class="table-header w-28 text-right">Response</th>
+<th class="table-header w-24">Status</th>
+</tr>
+</thead>
+<tbody class="text-slate-400">
+<tr class="hover:bg-slate-800/30 transition-colors">
+<td class="table-cell font-mono text-xs">2024-05-20 14:02</td>
+<td class="table-cell text-white font-medium">Implement JWT Auth Loop</td>
+<td class="table-cell"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">PYTHON</span></td>
+<td class="table-cell text-xs">OpenAI GPT-4o</td>
+<td class="table-cell text-xs text-right font-mono">1,420</td>
+<td class="table-cell text-xs text-right">1.24s</td>
+<td class="table-cell"><span class="text-success text-[10px] font-bold uppercase">Success</span></td>
+</tr>
+<tr class="hover:bg-slate-800/30 transition-colors">
+<td class="table-cell font-mono text-xs">2024-05-20 13:45</td>
+<td class="table-cell text-white font-medium">Fix Null Pointer Exception</td>
+<td class="table-cell"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">JAVA</span></td>
+<td class="table-cell text-xs">DeepSeek Coder V2</td>
+<td class="table-cell text-xs text-right font-mono">2,105</td>
+<td class="table-cell text-xs text-right text-warning font-semibold">4.82s</td>
+<td class="table-cell"><span class="text-success text-[10px] font-bold uppercase">Success</span></td>
+</tr>
+<tr class="hover:bg-slate-800/30 transition-colors">
+<td class="table-cell font-mono text-xs">2024-05-20 12:10</td>
+<td class="table-cell text-white font-medium">React useEffect Optimization</td>
+<td class="table-cell"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">TYPESCRIPT</span></td>
+<td class="table-cell text-xs">OpenAI GPT-4 Turbo</td>
+<td class="table-cell text-xs text-right font-mono">842</td>
+<td class="table-cell text-xs text-right">0.92s</td>
+<td class="table-cell"><span class="text-error text-[10px] font-bold uppercase">Terminated</span></td>
+</tr>
+<tr class="hover:bg-slate-800/30 transition-colors">
+<td class="table-cell font-mono text-xs">2024-05-20 11:55</td>
+<td class="table-cell text-white font-medium">Unit Test Generation</td>
+<td class="table-cell"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">GO</span></td>
+<td class="table-cell text-xs">Gemini 1.5 Pro</td>
+<td class="table-cell text-xs text-right font-mono">3,240</td>
+<td class="table-cell text-xs text-right">2.11s</td>
+<td class="table-cell"><span class="text-success text-[10px] font-bold uppercase">Success</span></td>
+</tr>
+<tr class="hover:bg-slate-800/30 transition-colors">
+<td class="table-cell font-mono text-xs">2024-05-20 09:30</td>
+<td class="table-cell text-white font-medium">PostgreSQL Indexing Strategy</td>
+<td class="table-cell"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">SQL</span></td>
+<td class="table-cell text-xs text-warning">OpenAI GPT-3.5</td>
+<td class="table-cell text-xs text-right font-mono">512</td>
+<td class="table-cell text-xs text-right">0.45s</td>
+<td class="table-cell"><span class="text-warning text-[10px] font-bold uppercase">Warning</span></td>
+</tr>
+<tr class="hover:bg-slate-800/30 transition-colors">
+<td class="table-cell font-mono text-xs">2024-05-19 22:15</td>
+<td class="table-cell text-white font-medium">Drizzle Schema Definition</td>
+<td class="table-cell"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">TYPESCRIPT</span></td>
+<td class="table-cell text-xs">DeepSeek Coder Lite</td>
+<td class="table-cell text-xs text-right font-mono">1,120</td>
+<td class="table-cell text-xs text-right">1.55s</td>
+<td class="table-cell"><span class="text-success text-[10px] font-bold uppercase">Success</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-3 bg-[#161b22]/50 flex items-center justify-between">
+<p class="text-[11px] text-slate-500">Showing 6 entries of 1,240 records</p>
+<div class="flex gap-1">
+<button class="p-1 px-2 border border-border-dark rounded bg-[#0d1117] text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined !text-[14px]">chevron_left</span>
+</button>
+<button class="p-1 px-2 border border-border-dark rounded bg-[#0d1117] text-white hover:bg-border-dark transition-colors text-[10px] font-bold">1</button>
+<button class="p-1 px-2 border border-border-dark rounded bg-[#0d1117] text-slate-500 hover:text-white transition-colors text-[10px] font-bold">2</button>
+<button class="p-1 px-2 border border-border-dark rounded bg-[#0d1117] text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined !text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto border-t border-border-dark py-4 px-6 flex justify-between items-center text-[10px] text-slate-600 uppercase tracking-widest font-bold">
+<p>© 2024 DevPod Dashboard Refined</p>
+<div class="flex gap-4">
+<a class="hover:text-slate-400" href="#">Documentation</a>
+<a class="hover:text-slate-400" href="#">API Status</a>
+<a class="hover:text-slate-400" href="#">Support</a>
+</div>
+</footer>
+</body></html>
