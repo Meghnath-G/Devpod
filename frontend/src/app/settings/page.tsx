@@ -2,13 +2,23 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Settings as SettingsIcon, Cpu, Key, Terminal, Shield, 
-  Activity, Star, CheckCircle2, Home, XCircle, Eye
+    Activity, Star, CheckCircle2, Home, XCircle, Eye, Moon, Sun
 } from 'lucide-react';
 
 export default function Settings() {
   const [activeTab, setActiveTab] = useState('engines');
   const [autoExecute, setAutoExecute] = useState(true);
   const [localEngineEnabled, setLocalEngineEnabled] = useState(true);
+    const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+        return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    });
+
+    const applyTheme = (nextTheme: 'dark' | 'light') => {
+        setTheme(nextTheme);
+        localStorage.setItem('theme', nextTheme);
+        document.documentElement.classList.remove('dark', 'light');
+        document.documentElement.classList.add(nextTheme);
+    };
 
   return (
     <div className="relative flex flex-col min-h-screen w-full bg-[#0D1117] text-[#C9D1D9] font-sans antialiased">
@@ -87,6 +97,47 @@ export default function Settings() {
                         {activeTab === 'engines' ? 'Configure the language models used for code completion, command generation, and terminal assistance.' : 'Manage your system configurations and developer preferences.'}
                     </p>
                 </header>
+
+                {activeTab === 'general' && (
+                    <div className="space-y-8">
+                        <section className="bg-[#161B22] border border-[#30363D] rounded-lg p-5">
+                            <div className="flex items-start justify-between gap-4">
+                                <div>
+                                    <h3 className="text-white font-medium text-sm">Theme Preference</h3>
+                                    <p className="text-xs text-[#8B949E] mt-1">Choose your preferred UI theme. The selection is persisted in localStorage and restored after refresh.</p>
+                                </div>
+                                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded border border-[#30363D] text-[#8B949E]">
+                                    current: {theme}
+                                </span>
+                            </div>
+
+                            <div className="mt-4 flex flex-wrap gap-2">
+                                <button
+                                    onClick={() => applyTheme('dark')}
+                                    className={`inline-flex items-center gap-2 px-4 py-2 rounded border text-xs font-semibold transition-colors ${
+                                        theme === 'dark'
+                                            ? 'bg-[#2F81F7] text-white border-[#2F81F7]'
+                                            : 'bg-[#0D1117] text-[#8B949E] border-[#30363D] hover:text-white'
+                                    }`}
+                                >
+                                    <Moon className="w-4 h-4" />
+                                    Dark
+                                </button>
+                                <button
+                                    onClick={() => applyTheme('light')}
+                                    className={`inline-flex items-center gap-2 px-4 py-2 rounded border text-xs font-semibold transition-colors ${
+                                        theme === 'light'
+                                            ? 'bg-[#2F81F7] text-white border-[#2F81F7]'
+                                            : 'bg-[#0D1117] text-[#8B949E] border-[#30363D] hover:text-white'
+                                    }`}
+                                >
+                                    <Sun className="w-4 h-4" />
+                                    Light
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+                )}
 
                 {activeTab === 'engines' && (
                     <div className="space-y-8">

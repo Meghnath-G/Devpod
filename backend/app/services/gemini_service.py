@@ -2,15 +2,16 @@ import google.genai as genai
 import time
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
 from config.settings import settings
-from backend.app.schemas.ai import AIResponse
+from app.schemas.ai import AIResponse
 
 client = None
 if settings.GEMINI_API_KEY:
     client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
-async def generate_gemini_response(prompt: str, model_name: str = "gemini-1.5-pro") -> AIResponse:
+async def generate_gemini_response(prompt: str, model_name: str = "gemini-2.0-flash") -> AIResponse:
     if not client:
         return AIResponse(
             response="Error: GEMINI_API_KEY not configured.",

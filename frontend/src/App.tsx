@@ -7,19 +7,24 @@ import Dashboard from './app/dashboard/page';
 import Workspace from './app/workspace/page';
 import History from './app/history/page';
 import Settings from './app/settings/page';
-import NotFound from './app/NotFound';
+import NotFound from './app/not-found';
 import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
+  const applyTheme = (theme: 'dark' | 'light') => {
+    document.documentElement.classList.remove('dark', 'light');
+    document.documentElement.classList.add(theme);
+  };
+
   React.useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
+    const initialTheme: 'dark' | 'light' = savedTheme === 'light' ? 'light' : 'dark';
+
+    if (!savedTheme) {
+      localStorage.setItem('theme', initialTheme);
     }
+
+    applyTheme(initialTheme);
   }, []);
 
   return (

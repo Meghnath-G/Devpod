@@ -1,5 +1,10 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
+
+const DEFAULT_CODE = '// Welcome to DevPod Workspace\n// Write your code here or ask the AI to generate it.';
+const DEFAULT_LANGUAGE = 'typescript';
+const DEFAULT_FRAMEWORK = 'React (Next.js)';
+const DEFAULT_MODEL = 'gemini-2.0-flash';
 
 export interface LogEntry {
   id: string;
@@ -18,7 +23,9 @@ interface WorkspaceState {
   prompt: string;
   logs: LogEntry[];
   lastMetrics: { tokens: number; time: number };
+  isHydrated: boolean;
   
+  setHydrated: (hydrated: boolean) => void;
   setCode: (code: string) => void;
   setLanguage: (lang: string) => void;
   setFramework: (framework: string) => void;
@@ -33,15 +40,17 @@ interface WorkspaceState {
 export const useWorkspaceStore = create<WorkspaceState>()(
   persist(
     (set) => ({
-      code: '// Welcome to DevPod Workspace\n// Write your code here or ask the AI to generate it.',
-      language: 'typescript',
-      framework: 'React (Next.js)',
+      code: DEFAULT_CODE,
+      language: DEFAULT_LANGUAGE,
+      framework: DEFAULT_FRAMEWORK,
       engine: 'cloud',
-      model: 'gemini-1.5-pro',
+      model: DEFAULT_MODEL,
       prompt: '',
       logs: [],
       lastMetrics: { tokens: 0, time: 0 },
+      isHydrated: false,
 
+      setHydrated: (isHydrated) => set({ isHydrated }),
       setCode: (code) => set({ code }),
       setLanguage: (language) => set({ language }),
       setFramework: (framework) => set({ framework }),
@@ -59,13 +68,13 @@ export const useWorkspaceStore = create<WorkspaceState>()(
             success
           },
           ...state.logs
-        ].slice(0, 100) // Keep last 100 logs
+        ].slice(0, 100)
       })),
 
       setLastMetrics: (lastMetrics) => set({ lastMetrics }),
 
       clearWorkspace: () => set({
-        code: '// Welcome to DevPod Workspace\n// Write your code here or ask the AI to generate it.',
+        code: DEFAULT_CODE,
         prompt: '',
         logs: [],
         lastMetrics: { tokens: 0, time: 0 }
@@ -73,6 +82,29 @@ export const useWorkspaceStore = create<WorkspaceState>()(
     }),
     {
       name: 'devpod-workspace-storage',
+      version: 2,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        code: state.code,
+        language: state.language,
+        framework: state.framework,
+        model: state.model,
+        engine: state.engine,
+      }),
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<WorkspaceState>;
+        return {
+          ...currentState,
+          code: persisted.code ?? currentState.code,
+          language: persisted.language ?? currentState.language,
+          framework: persisted.framework ?? currentState.framework,
+          model: persisted.model ?? currentState.model,
+          engine: persisted.engine ?? currentState.engine,
+        };
+      },
+      onRehydrateStorage: () => (state) => {
+        state?.setHydrated(true);
+      },
     }
   )
 );

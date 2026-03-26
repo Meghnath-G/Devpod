@@ -38,33 +38,30 @@ export default function History() {
 
   const handleExportCSV = async () => {
     try {
-      const data = await getHistory(1000, 0, taskType, language, timeRange, search);
-      if (!data.items.length) return;
-      
-      const headers = ['Date', 'Task Type', 'Language', 'Model', 'Tokens', 'Response Time (s)', 'Status', 'Prompt', 'Response'];
-      
-      const csvContent = [
-        headers.join(','),
-        ...data.items.map(item => {
-          return [
-            `"${item.created_at}"`,
-            `"${item.task_type}"`,
-            `"${item.language || ''}"`,
-            `"${item.model_used}"`,
-            item.tokens_generated,
-            item.response_time,
-            `"${item.status}"`,
-            `"${(item.prompt || '').replace(/"/g, '""')}"`,
-            `"${(item.response || '').replace(/"/g, '""')}"`
-          ].join(',');
-        })
-      ].join('\n');
+                        const summary = await getHistory(1, 0);
+            if (!summary.total) return;
+
+                        const data = await getHistory(summary.total, 0);
+            const headers = ['date', 'task_type', 'language', 'model', 'tokens', 'status', 'prompt'];
+
+            const csvContent = [
+                headers.join(','),
+                ...data.items.map((item) => [
+                    escapeCsvCell(item.created_at),
+                    escapeCsvCell(item.task_type),
+                    escapeCsvCell(item.language || ''),
+                    escapeCsvCell(item.model_used),
+                    escapeCsvCell(item.tokens_generated),
+                    escapeCsvCell(item.status),
+                    escapeCsvCell(item.prompt || ''),
+                ].join(','))
+            ].join('\n');
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `devpod_history_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', 'history.csv');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -74,6 +71,11 @@ export default function History() {
   };
 
   const totalPages = history ? Math.ceil(history.total / limit) : 1;
+
+    const escapeCsvCell = (value: string | number) => {
+        const escaped = String(value).replace(/"/g, '""');
+        return `"${escaped}"`;
+    };
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr);

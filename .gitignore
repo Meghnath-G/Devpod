@@ -2,7 +2,45 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+.env*
 venv/
 .venv/
 .vscode/
+.idea/
+dist/
+build/
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
 chromadb_store/
+
+# Python caches and tooling
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Project virtual environments
+backend/venv/
+backend/.venv/
+
+# Runtime databases and local stores
+*.db
+*.sqlite3
+backend/chromadb_store/
+backend/devpod.db
+devpod.db
+
+# Frontend generated output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/build_output.txt
+
+# OS/editor extras
+*.bak

@@ -1,47 +1,57 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
-import { 
-  Terminal, ArrowLeft, UploadCloud, Archive, Link as LinkIcon, 
-  ChevronDown, Code, Code2, BugPlay, FileText, CheckCircle, 
+import {
+  Terminal, ArrowLeft, UploadCloud, Archive, Link as LinkIcon,
+  ChevronDown, Code, Code2, BugPlay, FileText, CheckCircle,
   Send, Bot, Cloud, Hash, Clock, Bell, Copy, Download, Share, Trash2
 } from 'lucide-react';
 
 import { useAuthStore } from '../../store/authStore';
-import { 
+import {
   generateCode, refactorCode, debugCode, explainCode, generateTests, documentCode, optimizeCode,
-  AIRequest, AIResponse 
+  AIRequest, AIResponse
 } from '../../services/ai';
 import { useWorkspaceStore } from '../../store/workspaceStore';
 
+const DASHBOARD_TASK_PROMPTS: Record<string, string> = {
+    code: 'Generate a basic example of: ',
+    bug: 'Fix the bugs in this code.',
+    refactor: 'Refactor this to be cleaner.',
+    explain: 'Explain what this code does block by block.',
+    test: 'Generate unit tests for this code.',
+};
+
 export default function Workspace() {
   const { 
-    code, setCode, language, setLanguage, framework, setFramework, 
-    engine, setEngine, model, setModel, prompt, setPrompt, 
-    logs, addLog, lastMetrics, setLastMetrics, clearWorkspace 
+    code, setCode, language, setLanguage, framework, setFramework,
+    engine, setEngine, model, setModel, prompt, setPrompt,
+        logs, addLog, lastMetrics, setLastMetrics, clearWorkspace, isHydrated
   } = useWorkspaceStore();
-  
+
   const [isProcessing, setIsProcessing] = useState(false);
 
   const location = useLocation();
 
   // If redirected from Dashboard intent
   useEffect(() => {
+    if (!isHydrated) {
+      return;
+    }
+
     const searchParams = new URLSearchParams(location.search);
     const task = searchParams.get('task');
-    if (task) {
-      if (task === 'code') setPrompt('Generate a basic example of: ');
-      if (task === 'bug') setPrompt('Fix the bugs in this code.');
-      if (task === 'refactor') setPrompt('Refactor this to be cleaner.');
-      if (task === 'explain') setPrompt('Explain what this code does block by block.');
-      if (task === 'test') setPrompt('Generate unit tests for this code.');
+    const suggestedPrompt = task ? DASHBOARD_TASK_PROMPTS[task] : undefined;
+
+    if (suggestedPrompt && !prompt.trim()) {
+      setPrompt(suggestedPrompt);
     }
-  }, [location, setPrompt]);
+  }, [isHydrated, location.search, prompt, setPrompt]);
 
   const executeAI = async (taskType: string, overridePrompt?: string) => {
     setIsProcessing(true);
     addLog('SYSTEM', `Initiating ${taskType} execution...`);
-    
+
     const req: AIRequest = {
       task_type: taskType,
       prompt: overridePrompt || prompt,
@@ -84,9 +94,21 @@ export default function Workspace() {
     executeAI('Generate Code');
   };
 
+  const handleModelChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selected = e.target.value;
+    setModel(selected);
+    if (selected === 'llama3.2:3b' || selected === 'deepseek-coder:base') {
+    setEngine('local');
+    } else if (selected === 'groq-llama3') {
+        setEngine('groq');
+    } else {
+        setEngine('cloud');
+    }
+  };
+
   return (
     <div className="font-sans antialiased h-screen flex flex-col overflow-hidden bg-[#0D1117] text-slate-300">
-      
+
       {/* HEADER */}
       <header className="h-12 flex items-center justify-between border-b border-[#30363D] bg-[#161B22] px-4 shrink-0">
         <div className="flex items-center gap-8">
@@ -118,14 +140,14 @@ export default function Workspace() {
 
       {/* DASHBOARD BACK BAR */}
       <div className="h-8 flex items-center px-4 bg-[#0D1117] border-b border-[#30363D] shrink-0">
-        <Link className="flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-[#2F81F7] transition-colors font-sans" to="/dashboard">
+        <Link className="flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-[#2F81F7] transition-colors font-sans" to="/dashboard">     
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
         </Link>
       </div>
 
       {/* MAIN WORKSPACE GRID */}
       <main className="flex-1 flex overflow-hidden">
-        
+
         {/* LEFT SIDEBAR - FILES / ENV */}
         <aside className="w-64 border-r border-[#30363D] flex flex-col bg-[#161B22] shrink-0">
             <div className="p-4 space-y-6 overflow-y-auto custom-scrollbar flex-1">
@@ -146,14 +168,14 @@ export default function Workspace() {
                         </button>
                     </div>
                 </div>
-                
+
                 <div className="pt-6 border-t border-[#30363D]">
                     <h3 className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Environment</h3>
                     <div className="space-y-4">
                         <div className="space-y-1.5">
                             <label className="text-[10px] text-slate-400 font-medium">Language Selector</label>
                             <div className="relative">
-                                <select 
+                                <select
                                     value={language}
                                     onChange={(e) => setLanguage(e.target.value)}
                                     className="w-full appearance-none bg-[#0D1117] border border-[#30363D] rounded px-3 py-2 text-xs text-slate-200 focus:ring-1 focus:ring-[#2F81F7] outline-none cursor-pointer">
@@ -169,7 +191,7 @@ export default function Workspace() {
                         <div className="space-y-1.5">
                             <label className="text-[10px] text-slate-400 font-medium">Framework Selector</label>
                             <div className="relative">
-                                <select 
+                                <select
                                     value={framework}
                                     onChange={(e) => setFramework(e.target.value)}
                                     className="w-full appearance-none bg-[#0D1117] border border-[#30363D] rounded px-3 py-2 text-xs text-slate-200 focus:ring-1 focus:ring-[#2F81F7] outline-none cursor-pointer">
@@ -185,14 +207,15 @@ export default function Workspace() {
                         <div className="space-y-1.5">
                             <label className="text-[10px] text-slate-400 font-medium">Model Variant</label>
                             <div className="relative">
-                                <select 
+                                <select
                                     value={model}
-                                    onChange={(e) => setModel(e.target.value)}
+                                    onChange={handleModelChange}
                                     className="w-full appearance-none bg-[#0D1117] border border-[#30363D] rounded px-3 py-2 text-xs text-slate-200 focus:ring-1 focus:ring-[#2F81F7] outline-none cursor-pointer">
-                                    <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
-                                    <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
-                                    <option value="deepseek-coder:base">Deepseek Coder</option>
-                                    <option value="llama3">Llama 3</option>
+                                    <option value="gemini-2.0-flash">Gemini 2.0 Flash ☁️</option>
+                                    <option value="gemini-2.0-flash-lite">Gemini Flash Lite ☁️</option>
+                                    <option value="groq-llama3">Groq Llama3 70B ⚡</option>
+                                    <option value="deepseek-coder:base">Deepseek Coder 💻</option>
+                                    <option value="llama3.2:3b">Llama 3 Local 💻</option>
                                 </select>
                                 <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
                             </div>
@@ -200,7 +223,7 @@ export default function Workspace() {
                     </div>
                 </div>
             </div>
-            
+
             <div className="p-4 border-t border-[#30363D]">
                 <div className="flex items-center gap-2 text-[10px] text-slate-500 mb-2">
                     <Terminal className="w-3.5 h-3.5" />
@@ -265,7 +288,7 @@ export default function Workspace() {
                     <span className="uppercase">{language}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <button 
+                    <button
                         onClick={() => navigator.clipboard.writeText(code)}
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0D1117] border border-[#30363D] hover:border-[#2F81F7] text-slate-300 text-[11px] font-medium transition-all group">
                         <Copy className="w-4 h-4 group-hover:text-[#2F81F7]" />
@@ -290,7 +313,7 @@ export default function Workspace() {
                     <Bot className="w-4 h-4 text-[#2F81F7]" />
                     AI Developer Tasks
                 </h3>
-                
+
                 <div className="grid grid-cols-1 gap-2 mb-6">
                     <button onClick={() => executeAI('Refactor Code')} disabled={isProcessing} className="flex items-center gap-3 px-3 py-2.5 rounded border border-[#30363D] bg-[#0D1117] hover:bg-[#2F81F7]/5 hover:border-[#2F81F7]/50 transition-all text-left group disabled:opacity-50">
                         <Code2 className="text-blue-400 w-5 h-5" />
@@ -335,7 +358,7 @@ export default function Workspace() {
                         </div>
                     </button>
                 </div>
-                
+
                 <div className="flex-1 flex flex-col overflow-hidden">
                     <h3 className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Activity Log</h3>
                     <div className="flex-1 overflow-y-auto custom-scrollbar space-y-3">
@@ -353,15 +376,15 @@ export default function Workspace() {
                     </div>
                 </div>
             </div>
-            
+
             <form onSubmit={handleManualSubmit} className="p-4 border-t border-[#30363D] bg-[#161B22]">
                 <div className="relative">
-                    <input 
+                    <input
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
                         disabled={isProcessing}
-                        className="w-full bg-[#0D1117] border border-[#30363D] rounded py-2 px-3 pr-10 text-xs text-slate-200 focus:ring-1 focus:ring-[#2F81F7] outline-none placeholder:text-slate-600 disabled:opacity-50" 
-                        placeholder="Ask AI or type a command..." 
+                        className="w-full bg-[#0D1117] border border-[#30363D] rounded py-2 px-3 pr-10 text-xs text-slate-200 focus:ring-1 focus:ring-[#2F81F7] outline-none placeholder:text-slate-600 disabled:opacity-50"
+                        placeholder="Ask AI or type a command..."
                         type="text"
                     />
                     <button type="submit" disabled={!prompt.trim() || isProcessing} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#2F81F7] hover:text-blue-400 transition-colors disabled:opacity-50">
@@ -374,7 +397,7 @@ export default function Workspace() {
       </main>
 
       {/* FOOTER BAR */}
-      <footer className="h-7 border-t border-[#30363D] bg-[#0D1117] px-4 flex items-center justify-between text-[11px] font-medium text-slate-500 shrink-0">
+      <footer className="h-7 border-t border-[#30363D] bg-[#0D1117] px-4 flex items-center justify-between text-[11px] font-medium text-slate-500 shrink-0">   
         <div className="flex items-center gap-5">
             <div className="flex items-center gap-1.5 text-[#2F81F7]">
                 <Bot className="w-3.5 h-3.5" />

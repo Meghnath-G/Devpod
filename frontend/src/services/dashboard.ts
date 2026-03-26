@@ -47,7 +47,7 @@ export const getHistory = async (
     else if (taskType === 'Bug Fix') params.task_type = 'debug';
     else if (taskType === 'Code Explanation') params.task_type = 'explain';
     else if (taskType === 'Generate Tests') params.task_type = 'generate_tests';
-    else params.task_type = taskType.toLowerCase().replace(' ', '_');
+    else params.task_type = taskType.toLowerCase().trim().replace(/\s+/g, '_');
   }
   
   if (language && language !== 'All Languages') params.language = language;
@@ -58,7 +58,7 @@ export const getHistory = async (
     else if (timeRange === 'Last 30 Days') params.time_range = 'month';
   }
   
-  if (search) params.search = search;
+  if (search && search.trim()) params.search = search.trim();
 
   const response = await api.get('/api/history', { params });
   return response.data;

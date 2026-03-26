@@ -1,50 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# DevPod Constitution
 
-## Core Principles
+## Project
+AI Virtual Development Pod — simulates a full IT organization using multi-agent AI.
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## Tech Stack
+- Frontend: React + Vite + TypeScript + Tailwind + Monaco Editor + Zustand
+- Backend: Python + FastAPI + Uvicorn
+- Database: PostgreSQL (postgresql://postgres:postgres123@localhost:5432/devpod)
+- AI: CrewAI + LangChain + Gemini Free API (google.genai SDK)
+- Vector DB: ChromaDB
+- Auth: JWT + bcrypt
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## Rules
+- NEVER use SQLite — PostgreSQL only
+- NEVER modify ui_design_reference/ folder
+- NEVER redesign any page
+- Always use google.genai NOT google.generativeai
+- Backend venv at D:/Projects/Devpod/backend/venv
+- Backend runs on localhost:8000
+- Frontend runs on localhost:5173
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+## Current Problems
+- api/ai_routes.py is broken — returning 500 on all AI tasks
+- Workspace state resets on navigation
+- Agent pipeline may have import errors
+```
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+---
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**Step 2 — Open Copilot Chat (Ctrl+Shift+I) and run:**
+```
+/speckit.specify
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Analyse my entire DevPod codebase at D:/Projects/Devpod. 
+Check every file in api/, backend/app/, frontend/src/ and tell me:
+1. All files that are empty or stub implementations
+2. All broken imports
+3. All missing dependencies
+4. Why api/ai_routes.py is returning 500 error
+5. Any other errors that will break the college demo
+```
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+---
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Step 3 — After it analyses, run:**
+```
+/speckit.plan
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Based on the analysis, create a fix plan in priority order:
+1. Fix api/ai_routes.py 500 error first
+2. Fix any broken imports in agent pipeline
+3. Verify all 5 agent endpoints work
+4. Check frontend workspace persistence
+5. Verify history filters and CSV export work
+```
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+---
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Step 4 — After planning, run:**
+```
+/speckit.tasks
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Break down the fix plan into individual tasks.
+Start with api/ai_routes.py — implement all 7 endpoints:
+/generate, /refactor, /debug, /explain, /test, /document, /optimize
+Each must call gemini_service.py and log to PostgreSQL ai_requests table.
+```
+
+---
+
+**Step 5 — For each task, run:**
+```
+/speckit.implement
+
+Implement the current task. 
+Make sure to:
+- Read the existing file first before editing
+- Check imports are correct
+- Use google.genai not google.generativeai
+- Test after each change

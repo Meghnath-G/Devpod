@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
-from sqlalchemy import or_
 from datetime import datetime, timedelta
 from typing import List, Optional
 import sys
@@ -15,6 +14,13 @@ from backend.app.utils.deps import get_current_user
 
 router = APIRouter(prefix="/history", tags=["History"])
 
+
+def _normalize_filter(value: Optional[str]) -> Optional[str]:
+    if value is None:
+        return None
+    normalized = value.strip()
+    return normalized if normalized else None
+
 @router.get("", response_model=HistoryResponse)
 def get_user_history(
     limit: int = Query(6), 
@@ -27,30 +33,30 @@ def get_user_history(
     db: Session = Depends(get_db)
 ):
     query = db.query(RequestLog).filter(RequestLog.user_id == current_user.id)
+
+    normalized_task_type = _normalize_filter(task_type)
+    normalized_language = _normalize_filter(language)
+    normalized_search = _normalize_filter(search)
+    normalized_time_range = _normalize_filter(time_range)
     
-    if task_type:
-        query = query.filter(RequestLog.task_type == task_type)
+    if normalized_task_type:
+        query = query.filter(RequestLog.task_type.ilike(normalized_task_type))
         
-    if language:
-        query = query.filter(RequestLog.language.ilike(f"%{language}%"))
+    if normalized_language:
+        query = query.filter(RequestLog.language.ilike(f"%{normalized_language}%"))
         
-    if time_range:
+    if normalized_time_range:
         now = datetime.utcnow()
-        if time_range == "today":
+        if normalized_time_range == "today":
             query = query.filter(RequestLog.created_at >= now - timedelta(days=1))
-        elif time_range == "week":
+        elif normalized_time_range == "week":
             query = query.filter(RequestLog.created_at >= now - timedelta(days=7))
-        elif time_range == "month":
+        elif normalized_time_range == "month":
             query = query.filter(RequestLog.created_at >= now - timedelta(days=30))
             
-    if search:
-        search_pattern = f"%{search}%"
-        query = query.filter(
-            or_(
-                RequestLog.prompt.ilike(search_pattern),
-                RequestLog.response.ilike(search_pattern)
-            )
-        )
+    if normalized_search:
+        search_pattern = f"%{normalized_search}%"
+        query = query.filter(RequestLog.prompt.ilike(search_pattern))
         
     query = query.order_by(RequestLog.created_at.desc())
     
